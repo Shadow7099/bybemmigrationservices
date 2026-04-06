@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>B&B Immigration Services | Consultores Migratorios en EE.UU.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --black:#111;--black2:#1a1a1a;
+      --wine:#6b1a2a;--wine2:#8b2035;--wine3:#a0243c;
+      --white:#fff;--off:#f8f6f3;--lg:#eeebe6;--gray:#6b6b6b;--dg:#333;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Outfit',sans-serif;background:var(--white);color:var(--black);overflow-x:hidden}
+
+    /* PAGE SYSTEM */
+    .page{display:none;animation:fadein .35s ease}
+    .page.active{display:block}
+    @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+    /* TOPBAR */
+    .topbar{background:var(--black);padding:.45rem 2rem;display:flex;justify-content:space-between;align-items:center;font-size:.73rem;color:rgba(255,255,255,.5)}
+    .topbar a{color:#c8a0aa;text-decoration:none}
+    .topbar a:hover{color:#fff}
+    .tb-r{display:flex;gap:1.5rem}
+
+    /* NAV */
+    nav{position:sticky;top:0;z-index:200;background:var(--white);border-bottom:3px solid var(--wine);padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 20px rgba(0,0,0,.09)}
+    .nav-logo{display:flex;align-items:center;gap:.9rem;padding:.7rem 0;cursor:pointer}
+    .logo-circle{width:52px;height:52px;border-radius:50%;border:2.5px solid var(--black);background:var(--white);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .logo-name{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--black)}
+    .logo-sub{font-size:.66rem;color:var(--gray);letter-spacing:.1em;text-transform:uppercase}
+    .nav-links{display:flex;list-style:none}
+    .nav-links li a,.nav-links li button{display:block;padding:1.2rem .95rem;font-size:.78rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--dg);text-decoration:none;background:none;border:none;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-3px;transition:all .2s;font-family:'Outfit',sans-serif}
+    .nav-links li a:hover,.nav-links li button:hover{color:var(--wine);border-bottom-color:var(--wine)}
+    .nav-links li button.nav-active{color:var(--wine);border-bottom-color:var(--wine)}
+    .nav-cta{background:var(--wine);color:#fff;padding:.65rem 1.4rem;font-size:.76rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;border:none;cursor:pointer;text-decoration:none;display:inline-block;border-radius:2px;transition:background .2s;font-family:'Outfit',sans-serif}
+    .nav-cta:hover{background:var(--wine2)}
+    .hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;padding:.5rem}
+    .hamburger span{width:22px;height:2px;background:var(--black);display:block;transition:all .3s}
+
+    /* ── HERO ── */
+    .hero{min-height:90vh;background:var(--black);position:relative;overflow:hidden;display:flex;align-items:center}
+    .hero-glow{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(107,26,42,.38) 0%,transparent 70%);right:-80px;top:50%;transform:translateY(-50%)}
+    .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:50px 50px}
+    .hero-inner{max-width:1100px;margin:0 auto;padding:6rem 2.5rem 4rem;display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:center;position:relative;z-index:2;width:100%}
+    .hero-tag{display:inline-flex;align-items:center;gap:.6rem;color:#c8a0aa;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:1.5rem}
+    .hero-tag::before{content:'';display:block;width:20px;height:1px;background:var(--wine3)}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,4.5vw,3.8rem);font-weight:700;line-height:1.1;color:#fff;margin-bottom:1.4rem}
+    .hero h1 .hl{color:var(--wine3);font-style:italic}
+    .hero-desc{color:rgba(255,255,255,.55);font-size:.95rem;line-height:1.85;max-width:460px;margin-bottom:2.5rem}
+    .hero-btns{display:flex;gap:.9rem;flex-wrap:wrap;margin-bottom:2.8rem}
+    .btn-wine{background:var(--wine);color:#fff;padding:.9rem 2rem;font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:none;cursor:pointer;text-decoration:none;display:inline-block;border-radius:2px;transition:all .25s;font-family:'Outfit',sans-serif}
+    .btn-wine:hover{background:var(--wine2);transform:translateY(-2px);box-shadow:0 6px 20px rgba(107,26,42,.4)}
+    .btn-gw{background:transparent;color:rgba(255,255,255,.8);padding:.9rem 2rem;font-size:.82rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(255,255,255,.2);cursor:pointer;text-decoration:none;display:inline-block;border-radius:2px;transition:all .25s;font-family:'Outfit',sans-serif}
+    .btn-gw:hover{border-color:var(--wine3);color:#c8a0aa}
+    .hero-trust{display:flex;gap:2rem;flex-wrap:wrap}
+    .trust-item{display:flex;align-items:center;gap:.6rem}
+    .trust-text{font-size:.73rem;color:rgba(255,255,255,.42);line-height:1.3}
+    .trust-text strong{display:block;color:rgba(255,255,255,.82);font-weight:500;font-size:.77rem}
+    /* hero panel */
+    .hero-panel{display:flex;flex-direction:column;gap:1rem}
+    .hpanel{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-left:3px solid var(--wine);padding:1.5rem 1.7rem;border-radius:3px;animation:panfl 7s ease-in-out infinite}
+    .hpanel:nth-child(2){animation-delay:-3.5s;border-left-color:rgba(255,255,255,.25)}
+    @keyframes panfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+    .hpanel-title{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:#c8a0aa;margin-bottom:.85rem;font-weight:600}
+    .hpanel:nth-child(2) .hpanel-title{color:rgba(255,255,255,.42)}
+    .plist{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+    .plist li{color:rgba(255,255,255,.72);font-size:.85rem;display:flex;align-items:center;gap:.6rem}
+    .plist li::before{content:'—';color:var(--wine3);font-size:.68rem}
+    .cq{display:flex;flex-direction:column;gap:.55rem}
+    .cq-row{display:flex;align-items:center;gap:.6rem;color:rgba(255,255,255,.68);font-size:.85rem}
+    .cq-row a{color:rgba(255,255,255,.68);text-decoration:none;transition:color .2s}
+    .cq-row a:hover{color:#c8a0aa}
+
+    /* TICKER */
+    .ticker{background:var(--wine);overflow:hidden;padding:.75rem 0;white-space:nowrap}
+    .ticker-track{display:inline-block;animation:tick 24s linear infinite}
+    .t-item{display:inline-block;padding:0 1.8rem;font-size:.72rem;font-weight:600;color:rgba(255,255,255,.9);letter-spacing:.12em;text-transform:uppercase}
+    .t-dot{display:inline-block;width:3px;height:3px;background:rgba(255,255,255,.4);border-radius:50%;vertical-align:middle;margin-right:1.8rem}
+    @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* SECTIONS */
+    .section{padding:4.5rem 2.5rem}
+    .sec-inner{max-width:1100px;margin:0 auto}
+    .sec-head{margin-bottom:2.8rem}
+    .eyebrow{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--wine);margin-bottom:.8rem;display:flex;align-items:center;gap:.7rem}
+    .eyebrow::before{content:'';display:block;width:22px;height:1.5px;background:var(--wine)}
+    .sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,2.8vw,2.5rem);font-weight:700;color:var(--black);line-height:1.2}
+    .sec-title em{font-style:italic;color:var(--wine)}
+    .sec-sub{color:var(--gray);font-size:.9rem;margin-top:.7rem;max-width:500px;line-height:1.75}
+
+    /* SERVICES - compact 2-col */
+    .srv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--lg)}
+    .srv-card{background:var(--white);padding:2rem;position:relative;overflow:hidden;transition:background .25s}
+    .srv-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--wine);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+    .srv-card:hover{background:var(--off)}
+    .srv-card:hover::after{transform:scaleX(1)}
+    .srv-n{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--black);margin-bottom:.5rem;display:flex;align-items:center;gap:.6rem}
+    .srv-n span{font-size:1.3rem}
+    .srv-d{font-size:.83rem;color:var(--gray);line-height:1.7}
+
+    /* WHY - compact horizontal */
+    .why-sec{background:var(--black);padding:4.5rem 2.5rem}
+    .why-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+    .why-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.06);margin-top:2rem}
+    .wstat{background:var(--black2);padding:1.3rem 1.2rem;border-bottom:2px solid transparent;transition:border-color .2s}
+    .wstat:hover{border-bottom-color:var(--wine)}
+    .wstat-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--wine3);line-height:1}
+    .wstat-lbl{font-size:.72rem;color:rgba(255,255,255,.38);margin-top:.2rem}
+    .why-feats{display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,.05)}
+    .wfeat{display:flex;gap:1rem;align-items:flex-start;background:var(--black2);padding:1.2rem 1.5rem;transition:background .2s}
+    .wfeat:hover{background:#1f1f1f}
+    .wfeat-icon{width:36px;height:36px;flex-shrink:0;background:rgba(107,26,42,.2);border:1px solid rgba(107,26,42,.4);display:flex;align-items:center;justify-content:center;font-size:1rem;border-radius:2px}
+    .wfeat-name{font-weight:600;color:#fff;font-size:.87rem;margin-bottom:.15rem}
+    .wfeat-desc{font-size:.78rem;color:rgba(255,255,255,.42);line-height:1.6}
+
+    /* NEWS */
+    .news-sec{background:var(--off)}
+    .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem}
+    .news-card{background:var(--white);border-top:3px solid var(--wine);padding:1.6rem;transition:box-shadow .2s;border-radius:2px}
+    .news-card:hover{box-shadow:0 6px 30px rgba(0,0,0,.1)}
+    .news-tag{display:inline-block;background:rgba(107,26,42,.1);color:var(--wine);font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .65rem;border-radius:2px;margin-bottom:.8rem}
+    .news-date{font-size:.7rem;color:var(--gray);margin-bottom:.6rem}
+    .news-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--black);line-height:1.35;margin-bottom:.65rem}
+    .news-desc{font-size:.82rem;color:var(--gray);line-height:1.7;margin-bottom:1rem}
+    .news-link{font-size:.76rem;font-weight:600;color:var(--wine);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center;gap:.3rem;transition:gap .2s}
+    .news-link:hover{gap:.6rem}
+    .news-alert{background:rgba(107,26,42,.07);border:1px solid rgba(107,26,42,.2);border-left:4px solid var(--wine);padding:1rem 1.5rem;margin-top:1.5rem;display:flex;align-items:flex-start;gap:.8rem;border-radius:2px}
+    .news-alert-icon{font-size:1.2rem;flex-shrink:0}
+    .news-alert-text{font-size:.83rem;color:var(--dg);line-height:1.65}
+    .news-alert-text strong{color:var(--wine)}
+
+    /* CTA COMPACT */
+    .cta-band{background:var(--wine);padding:3.5rem 2.5rem;position:relative;overflow:hidden}
+    .cta-band::before{content:'B&B';position:absolute;right:2rem;top:50%;transform:translateY(-50%);font-family:'Playfair Display',serif;font-size:8rem;font-weight:700;color:rgba(0,0,0,.1);line-height:1;user-select:none}
+    .cta-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;position:relative;z-index:1}
+    .cta-text h2{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:#fff;line-height:1.2}
+    .cta-text p{color:rgba(255,255,255,.68);font-size:.88rem;margin-top:.4rem}
+    .cta-actions{display:flex;gap:.9rem;flex-wrap:wrap}
+    .btn-white{background:#fff;color:var(--wine);padding:.9rem 2rem;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:none;cursor:pointer;text-decoration:none;display:inline-block;border-radius:2px;transition:all .2s;font-family:'Outfit',sans-serif}
+    .btn-white:hover{background:var(--off);transform:translateY(-1px)}
+    .btn-ow{background:transparent;color:#fff;padding:.9rem 2rem;font-size:.82rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;border:2px solid rgba(255,255,255,.4);cursor:pointer;text-decoration:none;display:inline-block;border-radius:2px;transition:all .2s;font-family:'Outfit',sans-serif}
+    .btn-ow:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+
+    /* CONTACT compact */
+    .contact-sec{background:var(--lg)}
+    .contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:3rem;margin-top:2.5rem}
+    .ci-stack{display:flex;flex-direction:column;gap:.8rem}
+    .ci-card{background:#fff;padding:1.1rem 1.4rem;display:flex;gap:.9rem;align-items:center;border:1px solid rgba(0,0,0,.07);border-left:3px solid var(--wine);border-radius:2px;transition:box-shadow .2s}
+    .ci-card:hover{box-shadow:0 3px 16px rgba(0,0,0,.07)}
+    .ci-icon{width:38px;height:38px;background:var(--black);color:#c8a0aa;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;border-radius:2px}
+    .ci-lbl{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);margin-bottom:.15rem}
+    .ci-val{font-weight:600;color:var(--black);font-size:.88rem}
+    .ci-val a{color:var(--black);text-decoration:none;transition:color .2s}
+    .ci-val a:hover{color:var(--wine)}
+    .soc-sec{margin-top:1.3rem}
+    .soc-lbl{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-bottom:.7rem}
+    .soc-row{display:flex;gap:.6rem}
+    .soc-btn{width:36px;height:36px;background:var(--black);color:rgba(255,255,255,.65);display:flex;align-items:center;justify-content:center;font-size:.85rem;text-decoration:none;border-radius:2px;transition:background .2s}
+    .soc-btn:hover{background:var(--wine);color:#fff}
+    /* form */
+    .cform{background:#fff;padding:2.2rem;border-top:3px solid var(--wine);box-shadow:0 4px 30px rgba(0,0,0,.07);border-radius:2px}
+    .cform-title{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--black);margin-bottom:1.3rem}
+    .frow{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+    .fg{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.9rem}
+    .fg label{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dg)}
+    .fg input,.fg select,.fg textarea{border:1.5px solid #ddd;padding:.68rem .9rem;font-family:'Outfit',sans-serif;font-size:.87rem;color:var(--black);outline:none;border-radius:2px;transition:border-color .2s;background:#fff;width:100%;appearance:none}
+    .fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--wine)}
+    .fg textarea{min-height:80px;resize:vertical}
+    .fdiscl{font-size:.7rem;color:var(--gray);margin-bottom:.9rem;line-height:1.5}
+    .btn-submit{width:100%;background:var(--black);color:#fff;padding:.9rem;font-family:'Outfit',sans-serif;font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;border-radius:2px;transition:background .25s}
+    .btn-submit:hover{background:var(--wine)}
+
+    /* ── MEMBERSHIP PAGE ── */
+    .membership-page{background:var(--black);min-height:100vh}
+    .mem-hero{background:var(--black);padding:5rem 2.5rem 3rem;text-align:center;position:relative;overflow:hidden}
+    .mem-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(107,26,42,.35) 0%,transparent 65%)}
+    .mem-hero-inner{position:relative;z-index:2;max-width:700px;margin:0 auto}
+    .mem-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(160,36,60,.2);border:1px solid rgba(160,36,60,.4);color:#c8a0aa;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;padding:.4rem 1rem;border-radius:2px;margin-bottom:1.5rem}
+    .mem-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.4rem);font-weight:700;color:#fff;line-height:1.15;margin-bottom:1.2rem}
+    .mem-hero h1 em{font-style:italic;color:var(--wine3)}
+    .mem-hero p{color:rgba(255,255,255,.55);font-size:.95rem;line-height:1.8;max-width:580px;margin:0 auto}
+
+    .mem-plans{background:var(--off);padding:4rem 2.5rem}
+    .mem-plans-inner{max-width:1100px;margin:0 auto}
+    .plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+    .plan-card{background:#fff;border:1px solid #e8e2d9;border-radius:4px;overflow:hidden;transition:box-shadow .25s;position:relative}
+    .plan-card:hover{box-shadow:0 8px 40px rgba(0,0,0,.1)}
+    .plan-card.featured{border:2px solid var(--wine);transform:scale(1.02)}
+    .plan-badge{background:var(--wine);color:#fff;font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.3rem 1rem;text-align:center}
+    .plan-head{padding:1.8rem 1.8rem 1.2rem}
+    .plan-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--black);margin-bottom:.4rem}
+    .plan-desc{font-size:.8rem;color:var(--gray);line-height:1.6;margin-bottom:1.2rem}
+    .plan-price{display:flex;align-items:flex-end;gap:.3rem;margin-bottom:.3rem}
+    .plan-amount{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:700;color:var(--wine);line-height:1}
+    .plan-period{font-size:.8rem;color:var(--gray);margin-bottom:.4rem}
+    .plan-body{padding:0 1.8rem 1.8rem}
+    .plan-features{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.5rem}
+    .plan-features li{font-size:.83rem;color:var(--dg);display:flex;align-items:flex-start;gap:.6rem;line-height:1.5}
+    .plan-features li::before{content:'✓';color:var(--wine);font-weight:700;flex-shrink:0;margin-top:.05rem}
+    .plan-features li.no{color:var(--gray)}
+    .plan-features li.no::before{content:'×';color:#bbb}
+    .btn-plan{width:100%;background:var(--black);color:#fff;padding:.9rem;font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:none;cursor:pointer;border-radius:2px;transition:background .25s}
+    .btn-plan:hover{background:var(--wine)}
+    .plan-card.featured .btn-plan{background:var(--wine)}
+    .plan-card.featured .btn-plan:hover{background:var(--wine2)}
+
+    .mem-benefits{background:var(--black);padding:4rem 2.5rem}
+    .mem-benefits-inner{max-width:1100px;margin:0 auto}
+    .benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.05);margin-top:2.5rem}
+    .benefit-card{background:var(--black2);padding:1.8rem;transition:background .2s}
+    .benefit-card:hover{background:#1f1f1f}
+    .benefit-icon{font-size:1.8rem;margin-bottom:.9rem;display:block}
+    .benefit-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:.4rem}
+    .benefit-desc{font-size:.8rem;color:rgba(255,255,255,.42);line-height:1.7}
+
+    .mem-faq{background:var(--off);padding:4rem 2.5rem}
+    .mem-faq-inner{max-width:700px;margin:0 auto}
+    .faq-list{display:flex;flex-direction:column;gap:1px;background:var(--lg);margin-top:2.5rem}
+    .faq-item{background:#fff}
+    .faq-q{width:100%;background:none;border:none;padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:600;color:var(--black);text-align:left;transition:color .2s}
+    .faq-q:hover{color:var(--wine)}
+    .faq-q span{font-size:1.2rem;color:var(--wine);transition:transform .3s;flex-shrink:0}
+    .faq-q.open span{transform:rotate(45deg)}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+    .faq-a.open{max-height:300px}
+    .faq-a p{padding:.2rem 1.5rem 1.2rem;font-size:.85rem;color:var(--gray);line-height:1.75}
+
+    .mem-cta{background:var(--wine);padding:3.5rem 2.5rem;text-align:center;position:relative;overflow:hidden}
+    .mem-cta::before{content:'★';position:absolute;font-size:12rem;color:rgba(0,0,0,.07);top:50%;left:50%;transform:translate(-50%,-50%);user-select:none}
+    .mem-cta-inner{position:relative;z-index:1;max-width:600px;margin:0 auto}
+    .mem-cta h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:#fff;margin-bottom:.7rem}
+    .mem-cta p{color:rgba(255,255,255,.68);font-size:.9rem;margin-bottom:1.8rem;line-height:1.7}
+
+    /* FOOTER */
+    footer{background:#090909;padding:2.5rem 2.5rem 1.2rem}
+    .footer-inner{max-width:1100px;margin:0 auto}
+    .footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.06)}
+    .fcol-title{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--wine3);margin-bottom:.9rem;font-weight:600}
+    .fcol ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+    .fcol ul li a,.fcol ul li button{color:rgba(255,255,255,.35);text-decoration:none;font-size:.8rem;transition:color .2s;background:none;border:none;cursor:pointer;font-family:'Outfit',sans-serif;padding:0;text-align:left}
+    .fcol ul li a:hover,.fcol ul li button:hover{color:#c8a0aa}
+    .fbrand-desc{color:rgba(255,255,255,.33);font-size:.8rem;line-height:1.7;margin:1rem 0}
+    .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:1.2rem;flex-wrap:wrap;gap:.8rem}
+    .fcopy{font-size:.7rem;color:rgba(255,255,255,.18)}
+    .fdisc{font-size:.67rem;color:rgba(255,255,255,.16);max-width:450px;line-height:1.5}
+
+    /* WA */
+    .wa-float{position:fixed;bottom:1.8rem;right:1.8rem;z-index:999;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.4rem;text-decoration:none;box-shadow:0 4px 18px rgba(37,211,102,.4);animation:wap 2.5s ease-in-out infinite}
+    @keyframes wap{0%,100%{box-shadow:0 4px 18px rgba(37,211,102,.4)}50%{box-shadow:0 4px 28px rgba(37,211,102,.6);transform:scale(1.04)}}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .tb-r{display:none}
+      nav{padding:0 1rem}
+      .nav-links{display:none}
+      .hamburger{display:flex}
+      .mobile-menu{display:none;position:fixed;inset:0;background:var(--black);z-index:300;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+      .mobile-menu.open{display:flex}
+      .mobile-menu a,.mobile-menu button{color:#fff;font-size:1.2rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;background:none;border:none;cursor:pointer;font-family:'Outfit',sans-serif}
+      .mobile-close{position:absolute;top:1.5rem;right:1.5rem;font-size:1.5rem;color:#fff;cursor:pointer;background:none;border:none}
+      .hero-inner{grid-template-columns:1fr;padding:5rem 1.5rem 3rem}
+      .hero-panel{display:none}
+      .section,.why-sec,.news-sec,.contact-sec{padding:3.5rem 1.5rem}
+      .srv-grid{grid-template-columns:1fr}
+      .why-inner{grid-template-columns:1fr;gap:2.5rem}
+      .why-stats{grid-template-columns:repeat(2,1fr)}
+      .news-grid{grid-template-columns:1fr}
+      .proc-steps{grid-template-columns:1fr 1fr !important;gap:2rem !important}
+      .cta-band,.mem-hero,.mem-plans,.mem-benefits,.mem-faq,.mem-cta{padding:3rem 1.5rem}
+      .cta-inner{flex-direction:column}
+      .contact-grid{grid-template-columns:1fr;gap:2rem}
+      .frow{grid-template-columns:1fr}
+      footer{padding:2rem 1.5rem 1rem}
+      .footer-top{grid-template-columns:1fr 1fr;gap:1.8rem}
+      .plans-grid{grid-template-columns:1fr}
+      .plan-card.featured{transform:none}
+      .benefits-grid{grid-template-columns:1fr}
+      .footer-bottom{flex-direction:column;align-items:flex-start}
+    }
+    @media(max-width:500px){
+      .footer-top{grid-template-columns:1fr}
+      .why-stats{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+<body>
+
+<a href="https://wa.me/16698774599" class="wa-float" target="_blank" title="WhatsApp">💬</a>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="closeMobile()">✕</button>
+  <a href="#inicio" onclick="showPage('home');closeMobile()">Inicio</a>
+  <a href="#servicios" onclick="showPage('home');closeMobile()">Servicios</a>
+  <a href="#noticias" onclick="showPage('home');closeMobile()">Noticias</a>
+  <button onclick="showPage('membership');closeMobile()">Membresía</button>
+  <a href="#contacto" onclick="showPage('home');closeMobile()">Contacto</a>
+  <a href="https://calendly.com/agendabyb/30" target="_blank" style="color:#c8a0aa">📅 Cita Gratis</a>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span>📍 1010 Foxchase Dr, San Jose, California</span>
+  <div class="tb-r">
+    <span>📞 <a href="tel:+17867107285">786-710-7285</a></span>
+    <span>💬 <a href="https://wa.me/16698774599">669-877-4599</a></span>
+    <span>📸 <a href="https://instagram.com/byb_immigrationservices" target="_blank">@byb_immigrationservices</a></span>
+    <span>📘 <a href="#" target="_blank">Bybcompany</a></span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <div class="logo-circle">
+      <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+        <circle cx="21" cy="21" r="20" stroke="#111" stroke-width="2" fill="white"/>
+        <text x="5" y="25" font-family="Playfair Display,serif" font-size="17" font-weight="700" fill="#111">B</text>
+        <text x="16" y="21" font-family="Playfair Display,serif" font-size="10" fill="#6b1a2a">&amp;</text>
+        <text x="21" y="33" font-family="Playfair Display,serif" font-size="15" font-weight="700" fill="#6b1a2a">B</text>
+      </svg>
+    </div>
+    <div>
+      <div class="logo-name">B&amp;B Immigration</div>
+      <div class="logo-sub">Services · Consultores</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#inicio" onclick="showPage('home')">Inicio</a></li>
+    <li><a href="#servicios" onclick="showPage('home')">Servicios</a></li>
+    <li><a href="#proceso" onclick="showPage('home')">Proceso</a></li>
+    <li><a href="#noticias" onclick="showPage('home')">Noticias</a></li>
+    <li><button onclick="showPage('membership')" id="nav-mem">Membresía</button></li>
+    <li><a href="#contacto" onclick="showPage('home')">Contacto</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:.8rem">
+    <button onclick="showPage('membership')" class="btn-wine" style="font-size:.72rem;padding:.6rem 1.1rem">⭐ Membresía</button>
+    <a href="https://calendly.com/agendabyb/30" target="_blank" class="nav-cta">📅 Cita Gratis</a>
+  </div>
+  <div class="hamburger" onclick="document.getElementById('mobileMenu').classList.add('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     PAGE: HOME
+══════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-glow"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">🇺🇸 Consultores Migratorios en EE.UU.</div>
+      <h1>Tu <span class="hl">Futuro</span><br>en EE.UU.<br>Comienza Aquí</h1>
+      <p class="hero-desc">Consultores migratorios en EE.UU., con abogados de amplia experiencia en Colombia.<br><br>Acompañamos a familias y profesionales en cada paso del proceso para hacer realidad su sueño americano.<br><br>Atención completamente en español, con asesoría confiable, clara y personalizada.</p>
+      <div class="hero-btns">
+        <a href="https://calendly.com/agendabyb/30" target="_blank" class="btn-wine">📅 Agenda Tu Consulta Gratis</a>
+        <a href="tel:+17867107285" class="btn-gw">📞 786-710-7285</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item"><span>⚖️</span><div class="trust-text"><strong>Abogados Expertos</strong>Exp. Colombia &amp; EE.UU.</div></div>
+        <div class="trust-item"><span>🤝</span><div class="trust-text"><strong>1ª Consulta Gratis</strong>Sin costo inicial</div></div>
+        <div class="trust-item"><span>🌎</span><div class="trust-text"><strong>100% Español</strong>San Jose, CA</div></div>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="hpanel">
+        <div class="hpanel-title">✦ Servicios</div>
+        <ul class="plist">
+          <li>Solicitud de Asilo</li>
+          <li>Ajuste de Estatus (Green Card)</li>
+          <li>Permisos de Trabajo (EAD)</li>
+          <li>Peticiones Familiares</li>
+          <li>Otros Trámites Migratorios</li>
+        </ul>
+      </div>
+      <div class="hpanel">
+        <div class="hpanel-title">✦ Contáctanos</div>
+        <div class="cq">
+          <div class="cq-row">📞 <a href="tel:+17867107285">786-710-7285</a></div>
+          <div class="cq-row">📍 San Jose, California</div>
+          <div class="cq-row">📅 <a href="https://calendly.com/agendabyb/30" target="_blank">Calendly: Cita Gratis</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker"><div class="ticker-track">
+  <span class="t-item">Asilo Político</span><span class="t-dot"></span>
+  <span class="t-item">Ajuste de Estatus</span><span class="t-dot"></span>
+  <span class="t-item">Permisos de Trabajo</span><span class="t-dot"></span>
+  <span class="t-item">Peticiones Familiares</span><span class="t-dot"></span>
+  <span class="t-item">DACA / TPS</span><span class="t-dot"></span>
+  <span class="t-item">Consulta Gratuita</span><span class="t-dot"></span>
+  <span class="t-item">Asilo Político</span><span class="t-dot"></span>
+  <span class="t-item">Ajuste de Estatus</span><span class="t-dot"></span>
+  <span class="t-item">Permisos de Trabajo</span><span class="t-dot"></span>
+  <span class="t-item">Peticiones Familiares</span><span class="t-dot"></span>
+  <span class="t-item">DACA / TPS</span><span class="t-dot"></span>
+  <span class="t-item">Consulta Gratuita</span><span class="t-dot"></span>
+</div></div>
+
+<!-- SERVICIOS -->
+<section class="section" id="servicios">
+  <div class="sec-inner">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Nuestros Servicios</div>
+      <h2 class="sec-title">Te Ayudamos en Cada <em>Paso</em></h2>
+    </div>
+    <div class="srv-grid">
+      <div class="srv-card reveal"><div class="srv-n"><span>🏛️</span>Solicitud de Asilo</div><p class="srv-d">Te guiamos en el proceso completo de asilo político con la documentación necesaria para maximizar tus posibilidades.</p></div>
+      <div class="srv-card reveal" style="transition-delay:.08s"><div class="srv-n"><span>🟢</span>Ajuste de Estatus</div><p class="srv-d">Obtén tu Green Card desde dentro de EE.UU. Te asesoramos en cada etapa del proceso de residencia permanente.</p></div>
+      <div class="srv-card reveal" style="transition-delay:.16s"><div class="srv-n"><span>💼</span>Permisos de Trabajo</div><p class="srv-d">Tramitamos tu EAD para que puedas trabajar legalmente en EE.UU. mientras avanza tu proceso migratorio.</p></div>
+      <div class="srv-card reveal"><div class="srv-n"><span>👨‍👩‍👧‍👦</span>Peticiones Familiares</div><p class="srv-d">Reúne a tu familia en EE.UU. mediante peticiones de visas de familiar inmediato o preferencia familiar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ -->
+<section class="why-sec">
+  <div class="why-inner">
+    <div class="reveal">
+      <div class="eyebrow" style="color:#c8a0aa"><span style="background:#8b2035;display:block;width:22px;height:1.5px"></span>¿Por Qué Elegirnos?</div>
+      <h2 class="sec-title" style="color:#fff;margin-top:.5rem">Experiencia que<br><em style="color:var(--wine3)">Hace la Diferencia</em></h2>
+      <p class="sec-sub" style="color:rgba(255,255,255,.5)">Conocimiento legal profundo + atención personalizada 100% en español para la comunidad latina.</p>
+      <div class="why-stats">
+        <div class="wstat"><div class="wstat-num">500+</div><div class="wstat-lbl">Casos exitosos</div></div>
+        <div class="wstat"><div class="wstat-num">98%</div><div class="wstat-lbl">Éxito</div></div>
+        <div class="wstat"><div class="wstat-num">10+</div><div class="wstat-lbl">Años exp.</div></div>
+        <div class="wstat"><div class="wstat-num">🇪🇸</div><div class="wstat-lbl">100% Español</div></div>
+      </div>
+    </div>
+    <div class="why-feats reveal" style="transition-delay:.15s">
+      <div class="wfeat"><div class="wfeat-icon">⚖️</div><div><div class="wfeat-name">Abogados con Exp. Colombiana</div><div class="wfeat-desc">Formación en Colombia — entendemos el contexto de nuestros clientes latinos mejor que nadie.</div></div></div>
+      <div class="wfeat"><div class="wfeat-icon">📅</div><div><div class="wfeat-name">Primera Consulta Gratis</div><div class="wfeat-desc">Agenda sin costo en Calendly. Evaluamos tu caso y te explicamos todas las opciones disponibles.</div></div></div>
+      <div class="wfeat"><div class="wfeat-icon">📍</div><div><div class="wfeat-name">San Jose, California</div><div class="wfeat-desc">Citas presenciales o virtuales. Siempre disponibles para atenderte en el idioma que prefieres.</div></div></div>
+      <div class="wfeat"><div class="wfeat-icon">⭐</div><div><div class="wfeat-name">Membresía Exclusiva</div><div class="wfeat-desc">Únete a nuestra comunidad y accede a asesorías, alertas migratorias y beneficios especiales.<br><button onclick="showPage('membership')" style="color:var(--wine3);background:none;border:none;cursor:pointer;font-size:.78rem;font-weight:600;padding:0;margin-top:.3rem;font-family:'Outfit',sans-serif">Ver planes →</button></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="section" id="proceso" style="background:var(--off)">
+  <div class="sec-inner">
+    <div class="sec-head reveal" style="text-align:center;max-width:560px;margin:0 auto 3rem">
+      <div class="eyebrow" style="justify-content:center">Nuestro Proceso</div>
+      <h2 class="sec-title">Simple, Claro y <em>Confiable</em></h2>
+      <p class="sec-sub" style="margin:.6rem auto 0">Un camino estructurado para guiarte de principio a fin, sin sorpresas.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;max-width:900px;margin:0 auto" class="proc-steps">
+      <div style="position:absolute;top:1.7rem;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--wine),transparent);z-index:0"></div>
+      <div class="reveal" style="text-align:center;padding:0 1.2rem">
+        <div style="width:38px;height:38px;border-radius:50%;background:var(--black);border:2px solid var(--wine);color:var(--wine);font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;position:relative;z-index:1">1</div>
+        <div style="font-weight:600;font-size:.88rem;color:var(--black);margin-bottom:.4rem">Consulta Gratis</div>
+        <p style="font-size:.78rem;color:var(--gray);line-height:1.65">Evaluamos tu situación y explicamos todas tus opciones sin costo.</p>
+      </div>
+      <div class="reveal" style="text-align:center;padding:0 1.2rem;transition-delay:.1s">
+        <div style="width:38px;height:38px;border-radius:50%;background:var(--black);border:2px solid var(--wine);color:var(--wine);font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;position:relative;z-index:1">2</div>
+        <div style="font-weight:600;font-size:.88rem;color:var(--black);margin-bottom:.4rem">Revisión del Caso</div>
+        <p style="font-size:.78rem;color:var(--gray);line-height:1.65">Analizamos tu historia migratoria y definimos la mejor estrategia.</p>
+      </div>
+      <div class="reveal" style="text-align:center;padding:0 1.2rem;transition-delay:.2s">
+        <div style="width:38px;height:38px;border-radius:50%;background:var(--black);border:2px solid var(--wine);color:var(--wine);font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;position:relative;z-index:1">3</div>
+        <div style="font-weight:600;font-size:.88rem;color:var(--black);margin-bottom:.4rem">Preparación</div>
+        <p style="font-size:.78rem;color:var(--gray);line-height:1.65">Preparamos formularios y evidencias. Tú firmas, nosotros hacemos el resto.</p>
+      </div>
+      <div class="reveal" style="text-align:center;padding:0 1.2rem;transition-delay:.3s">
+        <div style="width:38px;height:38px;border-radius:50%;background:var(--black);border:2px solid var(--wine);color:var(--wine);font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;position:relative;z-index:1">4</div>
+        <div style="font-weight:600;font-size:.88rem;color:var(--black);margin-bottom:.4rem">Seguimiento</div>
+        <p style="font-size:.78rem;color:var(--gray);line-height:1.65">Te mantenemos informado en cada paso hasta el resultado final.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTICIAS -->
+<section class="section news-sec" id="noticias">
+  <div class="sec-inner">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Noticias Migratorias</div>
+      <h2 class="sec-title">Mantente <em>Informado</em></h2>
+      <p class="sec-sub">Actualizaciones importantes sobre inmigración en EE.UU. — abril 2026.</p>
+    </div>
+
+    <div class="news-alert reveal">
+      <span class="news-alert-icon">⚠️</span>
+      <div class="news-alert-text"><strong>ALERTA:</strong> La situación migratoria está cambiando rápidamente. Si tienes un caso activo o pendiente, contáctanos para evaluar cómo estos cambios te pueden afectar. <a href="tel:+17867107285" style="color:var(--wine);font-weight:600">Llámanos: 786-710-7285</a></div>
+    </div>
+
+    <div class="news-grid">
+      <div class="news-card reveal">
+        <div class="news-tag">Asilo</div>
+        <div class="news-date">📅 2 de abril, 2026</div>
+        <div class="news-title">Más de 13,000 migrantes con órdenes de deportación a "terceros países"</div>
+        <p class="news-desc">Solicitantes de asilo en todo EE.UU. están recibiendo órdenes de deportación a países que no son los suyos, incluyendo Uganda, Ecuador y Honduras, en una nueva política que afecta a venezolanos, cubanos, colombianos y más.</p>
+        <a href="https://spectrumnoticias.com" target="_blank" class="news-link">Leer más →</a>
+      </div>
+      <div class="news-card reveal" style="transition-delay:.1s">
+        <div class="news-tag">Corte Suprema</div>
+        <div class="news-date">📅 Abril, 2026</div>
+        <div class="news-title">La Corte Suprema debate el fin de la ciudadanía por nacimiento</div>
+        <p class="news-desc">El tribunal debate si los hijos de inmigrantes sin estatus legal nacidos en EE.UU. seguirán siendo ciudadanos americanos. La Corte se mostró escéptica ante los argumentos para limitar la Enmienda 14 de la Constitución.</p>
+        <a href="https://www.univision.com/noticias/inmigracion" target="_blank" class="news-link">Leer más →</a>
+      </div>
+      <div class="news-card reveal" style="transition-delay:.2s">
+        <div class="news-tag">TPS</div>
+        <div class="news-date">📅 Marzo, 2026</div>
+        <div class="news-title">DHS termina el TPS para Yemen — El Salvador en riesgo en sept. 2026</div>
+        <p class="news-desc">El Departamento de Seguridad Nacional terminó el TPS para Yemen. El TPS de El Salvador vence en septiembre de 2026. Si tienes TPS, es urgente explorar otras opciones legales de inmediato.</p>
+        <a href="https://www.uscis.gov/newsroom" target="_blank" class="news-link">Ver en USCIS →</a>
+      </div>
+      <div class="news-card reveal">
+        <div class="news-tag">Costos USCIS</div>
+        <div class="news-date">📅 Enero, 2026</div>
+        <div class="news-title">USCIS sube precios y añade nueva tarifa de $250 para visas</div>
+        <p class="news-desc">Desde el 1 de enero de 2026, los formularios migratorios son más costosos. El permiso de trabajo (I-765) subió a $560. Además se implementó una nueva "Tarifa de Integridad de Visa" de $250 para visas en consulados.</p>
+        <a href="https://www.uscis.gov/newsroom" target="_blank" class="news-link">Ver en USCIS →</a>
+      </div>
+      <div class="news-card reveal" style="transition-delay:.1s">
+        <div class="news-tag">Parole Familiar</div>
+        <div class="news-date">📅 Enero 14, 2026</div>
+        <div class="news-title">Terminó el programa de Parole para Colombia, Cuba, Ecuador y más</div>
+        <p class="news-desc">El 14 de enero finalizó el Programa de Parole de Reunificación Familiar para Colombia, Cuba, Ecuador, El Salvador, Guatemala, Haití y Honduras. Quienes entraron con este programa deben actuar de inmediato.</p>
+        <a href="#contacto" class="news-link" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Consultar ahora →</a>
+      </div>
+      <div class="news-card reveal" style="transition-delay:.2s">
+        <div class="news-tag">Deportaciones</div>
+        <div class="news-date">📅 2026</div>
+        <div class="news-title">Multas de hasta $1.8 millones por ignorar órdenes de remoción</div>
+        <p class="news-desc">Miles de inmigrantes están recibiendo cartas con multas millonarias por haber ignorado órdenes de remoción. La remoción expedita permite deportar rápidamente a quienes llevan menos de 2 años en el país.</p>
+        <a href="https://www.univision.com/noticias/inmigracion" target="_blank" class="news-link">Leer más →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <div class="cta-inner">
+    <div class="cta-text">
+      <h2>¿Afectado por estos cambios?</h2>
+      <p>Agenda hoy una consulta gratuita. El tiempo es crucial en casos migratorios.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="https://calendly.com/agendabyb/30" target="_blank" class="btn-white">📅 Cita Gratis</a>
+      <a href="https://wa.me/17867107285" target="_blank" class="btn-ow">💬 WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACTO -->
+<section class="section contact-sec" id="contacto">
+  <div class="sec-inner">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Contáctanos</div>
+      <h2 class="sec-title">Estamos Aquí para <em>Ayudarte</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="ci-stack">
+          <div class="ci-card"><div class="ci-icon">📞</div><div><div class="ci-lbl">Teléfono</div><div class="ci-val"><a href="tel:+17867107285">786-710-7285</a></div></div></div>
+          <div class="ci-card"><div class="ci-icon">💬</div><div><div class="ci-lbl">WhatsApp</div><div class="ci-val"><a href="https://wa.me/16698774599">669-877-4599</a></div></div></div>
+          <div class="ci-card"><div class="ci-icon">📍</div><div><div class="ci-lbl">Dirección</div><div class="ci-val">1010 Foxchase Dr, San Jose, CA</div></div></div>
+          <div class="ci-card"><div class="ci-icon">📅</div><div><div class="ci-lbl">Agenda Tu Cita</div><div class="ci-val"><a href="https://calendly.com/agendabyb/30" target="_blank">calendly.com/agendabyb/30</a></div></div></div>
+          <div class="ci-card"><div class="ci-icon">📸</div><div><div class="ci-lbl">Instagram</div><div class="ci-val"><a href="https://instagram.com/byb_immigrationservices" target="_blank">@byb_immigrationservices</a></div></div></div>
+          <div class="ci-card"><div class="ci-icon">📘</div><div><div class="ci-lbl">Facebook</div><div class="ci-val"><a href="#">Bybcompany</a></div></div></div>
+        </div>
+        <div class="soc-sec">
+          <div class="soc-lbl">Síguenos</div>
+          <div class="soc-row">
+            <a href="https://instagram.com/byb_immigrationservices" target="_blank" class="soc-btn">📸</a>
+            <a href="#" class="soc-btn">📘</a>
+            <a href="https://wa.me/17867107285" target="_blank" class="soc-btn">💬</a>
+          </div>
+        </div>
+      </div>
+      <div class="cform reveal" style="transition-delay:.15s">
+        <div class="cform-title">Envíanos un Mensaje</div>
+        <div class="frow">
+          <div class="fg"><label>Nombre</label><input type="text" placeholder="Tu nombre"/></div>
+          <div class="fg"><label>Teléfono</label><input type="tel" placeholder="+1 (000) 000-0000"/></div>
+        </div>
+        <div class="fg"><label>Correo</label><input type="email" placeholder="tucorreo@email.com"/></div>
+        <div class="fg"><label>Servicio</label>
+          <select>
+            <option value="">Selecciona...</option>
+            <option>Solicitud de Asilo</option>
+            <option>Ajuste de Estatus</option>
+            <option>Permiso de Trabajo</option>
+            <option>Petición Familiar</option>
+            <option>DACA / TPS</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="fg"><label>Mensaje</label><textarea placeholder="Describe tu caso brevemente..."></textarea></div>
+        <p class="fdiscl">⚠️ Información confidencial. No establece relación abogado-cliente formal.</p>
+        <button class="btn-submit" onclick="alert('¡Gracias! Nos comunicaremos pronto.\nTambién puedes llamar al 786-710-7285.')">Enviar Consulta →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- end page-home -->
+
+<!-- ══════════════════════════════════════════
+     PAGE: MEMBERSHIP
+══════════════════════════════════════════ -->
+<div class="page" id="page-membership">
+<div class="membership-page">
+
+  <!-- HERO -->
+  <div class="mem-hero">
+    <div class="mem-hero-inner">
+      <div class="mem-badge">⭐ Programa Exclusivo</div>
+      <h1>Únete a la<br><em>Membresía B&B</em></h1>
+      <p>Acceso prioritario a asesorías, alertas migratorias en tiempo real, descuentos en trámites y una comunidad de apoyo para inmigrantes en EE.UU.</p>
+    </div>
+  </div>
+
+  <!-- PLANES -->
+  <div class="mem-plans">
+    <div class="mem-plans-inner">
+      <div class="sec-head" style="text-align:center;max-width:550px;margin:0 auto 0">
+        <div class="eyebrow" style="justify-content:center">Planes de Membresía</div>
+        <h2 class="sec-title">Elige el Plan <em>Perfecto</em> para Ti</h2>
+        <p class="sec-sub" style="margin:.6rem auto 0">Sin contratos largos. Cancela cuando quieras.</p>
+      </div>
+      <div class="plans-grid">
+        <!-- BÁSICO -->
+        <div class="plan-card">
+          <div class="plan-head">
+            <div class="plan-name">Plan Básico</div>
+            <p class="plan-desc">Para quien quiere mantenerse informado y tener acceso a consultas básicas.</p>
+            <div class="plan-price"><div class="plan-amount">$29</div><div class="plan-period">/mes</div></div>
+          </div>
+          <div class="plan-body">
+            <ul class="plan-features">
+              <li>Alertas migratorias por WhatsApp</li>
+              <li>1 consulta mensual de 20 min.</li>
+              <li>Acceso al grupo privado de WhatsApp</li>
+              <li>Boletín informativo mensual</li>
+              <li>Noticias migratorias semanales</li>
+              <li class="no">Descuento en trámites</li>
+              <li class="no">Revisión de documentos</li>
+              <li class="no">Consultas ilimitadas</li>
+            </ul>
+            <button class="btn-plan" onclick="alert('¡Gracias por tu interés!\nContáctanos al 786-710-7285 para activar tu membresía Básica.')">Unirme Ahora</button>
+          </div>
+        </div>
+        <!-- PROFESIONAL (featured) -->
+        <div class="plan-card featured">
+          <div class="plan-badge">⭐ Más Popular</div>
+          <div class="plan-head">
+            <div class="plan-name">Plan Profesional</div>
+            <p class="plan-desc">Ideal para quienes tienen un caso activo o quieren protección migratoria completa.</p>
+            <div class="plan-price"><div class="plan-amount">$79</div><div class="plan-period">/mes</div></div>
+          </div>
+          <div class="plan-body">
+            <ul class="plan-features">
+              <li>Todo el Plan Básico</li>
+              <li>2 consultas mensuales de 45 min.</li>
+              <li>10% de descuento en todos los trámites</li>
+              <li>Revisión de documentos (hasta 5 docs/mes)</li>
+              <li>Respuesta prioritaria en 24 hrs.</li>
+              <li>Alertas personalizadas a tu caso</li>
+              <li>Acceso a webinars mensuales</li>
+              <li class="no">Consultas ilimitadas</li>
+            </ul>
+            <button class="btn-plan" onclick="alert('¡Excelente elección!\nContáctanos al 786-710-7285 para activar tu membresía Profesional.')">Unirme Ahora</button>
+          </div>
+        </div>
+        <!-- FAMILIA -->
+        <div class="plan-card">
+          <div class="plan-head">
+            <div class="plan-name">Plan Familia</div>
+            <p class="plan-desc">Protección migratoria completa para toda tu familia, con el máximo nivel de servicio.</p>
+            <div class="plan-price"><div class="plan-amount">$149</div><div class="plan-period">/mes</div></div>
+          </div>
+          <div class="plan-body">
+            <ul class="plan-features">
+              <li>Todo el Plan Profesional</li>
+              <li>Cubre hasta 5 miembros de familia</li>
+              <li>Consultas ilimitadas (30 min. c/u)</li>
+              <li>15% descuento en todos los trámites</li>
+              <li>Revisión ilimitada de documentos</li>
+              <li>Respuesta en menos de 12 horas</li>
+              <li>Preparación de formularios incluida</li>
+              <li>Acceso VIP a eventos y seminarios</li>
+            </ul>
+            <button class="btn-plan" onclick="alert('¡Plan Familia — la mejor opción!\nContáctanos al 786-710-7285 para activar tu membresía.')">Unirme Ahora</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BENEFICIOS -->
+  <div class="mem-benefits">
+    <div class="mem-benefits-inner">
+      <div class="sec-head" style="text-align:center">
+        <div class="eyebrow" style="color:#c8a0aa;justify-content:center">Beneficios</div>
+        <h2 class="sec-title" style="color:#fff">¿Qué Incluye <em style="color:var(--wine3)">la Membresía?</em></h2>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-card"><span class="benefit-icon">🚨</span><div class="benefit-name">Alertas en Tiempo Real</div><p class="benefit-desc">Recibe notificaciones inmediatas sobre cambios en leyes migratorias, nuevas políticas y cómo te pueden afectar a ti específicamente.</p></div>
+        <div class="benefit-card"><span class="benefit-icon">📞</span><div class="benefit-name">Consultas Prioritarias</div><p class="benefit-desc">Sin colas de espera. Los miembros tienen acceso prioritario a nuestros consultores, con citas disponibles dentro de las 24 horas.</p></div>
+        <div class="benefit-card"><span class="benefit-icon">💰</span><div class="benefit-name">Descuentos Exclusivos</div><p class="benefit-desc">Ahorra entre 10% y 15% en todos los trámites migratorios, formularios y representaciones. Los miembros siempre pagan menos.</p></div>
+        <div class="benefit-card"><span class="benefit-icon">📄</span><div class="benefit-name">Revisión de Documentos</div><p class="benefit-desc">Nuestros expertos revisan tus formularios y documentos migratorios antes de presentarlos, reduciendo el riesgo de errores costosos.</p></div>
+        <div class="benefit-card"><span class="benefit-icon">👥</span><div class="benefit-name">Comunidad Privada</div><p class="benefit-desc">Accede a nuestro grupo privado de WhatsApp donde compartimos recursos, noticias y donde puedes hacer preguntas y recibir apoyo.</p></div>
+        <div class="benefit-card"><span class="benefit-icon">🎓</span><div class="benefit-name">Webinars y Talleres</div><p class="benefit-desc">Sesiones mensuales en vivo con expertos en inmigración sobre temas específicos como asilo, DACA, TPS, Green Card y más.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="mem-faq">
+    <div class="mem-faq-inner">
+      <div class="sec-head" style="text-align:center;margin-bottom:0">
+        <div class="eyebrow" style="justify-content:center">Preguntas Frecuentes</div>
+        <h2 class="sec-title">Todo lo que Necesitas <em>Saber</em></h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">¿Puedo cancelar mi membresía en cualquier momento? <span>+</span></button>
+          <div class="faq-a"><p>Sí, puedes cancelar tu membresía en cualquier momento sin penalizaciones. Solo necesitas avisar con 7 días de anticipación antes del próximo ciclo de cobro. No hay contratos largos ni compromisos.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">¿La membresía reemplaza la asesoría legal formal? <span>+</span></button>
+          <div class="faq-a"><p>No. La membresía incluye consultoría migratoria y orientación, pero no es representación legal formal ante cortes. Para casos en corte o trámites complejos, puedes contratar nuestros servicios completos con el descuento de miembro.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">¿Cómo recibo las alertas migratorias? <span>+</span></button>
+          <div class="faq-a"><p>Las alertas se envían directamente a tu número de WhatsApp registrado. También tendrás acceso a nuestro grupo privado donde publicamos actualizaciones importantes. Para el plan Profesional y Familia, las alertas son personalizadas a tu situación específica.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">¿Cómo funciona el descuento en trámites? <span>+</span></button>
+          <div class="faq-a"><p>El descuento aplica automáticamente cuando contratas cualquier servicio migratorio con nosotros mientras tengas una membresía activa. Plan Profesional: 10% de descuento. Plan Familia: 15% de descuento. El descuento aplica en honorarios, no en tarifas del gobierno.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">¿Cómo me uno a la membresía? <span>+</span></button>
+          <div class="faq-a"><p>Es muy sencillo. Llámanos al 786-710-7285, escríbenos por WhatsApp, o agenda una consulta gratuita y te explicamos el proceso. La membresía se activa el mismo día y puedes empezar a usar los beneficios inmediatamente.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEM CTA -->
+  <div class="mem-cta">
+    <div class="mem-cta-inner">
+      <h2>Empieza Hoy Mismo</h2>
+      <p>Únete a nuestra comunidad de miembros y protege tu futuro migratorio. Primera semana de prueba gratuita en el Plan Básico.</p>
+      <div style="display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap">
+        <a href="https://wa.me/17867107285" target="_blank" class="btn-white">💬 Unirme por WhatsApp</a>
+        <a href="tel:+17867107285" class="btn-ow">📞 Llamar ahora</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div><!-- end page-membership -->
+
+<!-- FOOTER (shared) -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div style="margin-bottom:.9rem">
+          <div style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#fff;letter-spacing:.04em">BYB COMPANY INC.</div>
+          <div style="font-size:.62rem;color:#555;letter-spacing:.12em;text-transform:uppercase;margin-top:.2rem">Immigration Services</div>
+        </div>
+        <p class="fbrand-desc">Consultores migratorios en EE.UU. Acompañamos a familias y profesionales a hacer realidad su sueño americano. Atención 100% en español.</p>
+      </div>
+      <div class="fcol">
+        <div class="fcol-title">Servicios</div>
+        <ul>
+          <li><a href="#servicios" onclick="showPage('home')">Asilo Político</a></li>
+          <li><a href="#servicios" onclick="showPage('home')">Ajuste de Estatus</a></li>
+          <li><a href="#servicios" onclick="showPage('home')">Permisos de Trabajo</a></li>
+          <li><a href="#servicios" onclick="showPage('home')">Peticiones Familiares</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <div class="fcol-title">Navegación</div>
+        <ul>
+          <li><a href="#inicio" onclick="showPage('home')">Inicio</a></li>
+          <li><a href="#noticias" onclick="showPage('home')">Noticias</a></li>
+          <li><button onclick="showPage('membership')">Membresía</button></li>
+          <li><a href="#contacto" onclick="showPage('home')">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <div class="fcol-title">Contacto</div>
+        <ul>
+          <li><a href="tel:+17867107285">📞 786-710-7285</a></li>
+          <li><a href="https://wa.me/16698774599">💬 669-877-4599</a></li>
+          <li><a href="https://calendly.com/agendabyb/30" target="_blank">📅 Calendly</a></li>
+          <li><a href="#">📍 San Jose, CA</a></li>
+          <li><a href="https://instagram.com/byb_immigrationservices" target="_blank">📸 Instagram</a></li>
+          <li><a href="#">📘 Bybcompany</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="fcopy">© 2025 BYB Company Inc. Todos los derechos reservados.</div>
+      <div class="fdisc">⚠️ Firma de consultoría migratoria — no es un bufete de abogados.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // PAGE SWITCHER
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    // re-trigger reveals on new page
+    setTimeout(() => {
+      document.querySelectorAll('#page-' + name + ' .reveal').forEach(el => {
+        if (!el.classList.contains('visible')) obs.observe(el);
+      });
+    }, 100);
+  }
+
+  function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // SCROLL REVEAL
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // FAQ
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = answer.classList.contains('open');
+    document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-q').forEach(q => q.classList.remove('open'));
+    if (!isOpen) { answer.classList.add('open'); btn.classList.add('open'); }
+  }
+</script>
+</body>
+</html>
